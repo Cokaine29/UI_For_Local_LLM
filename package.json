@@ -1,0 +1,60 @@
+{
+  "name": "llamachat-ui",
+  "version": "1.0.0",
+  "description": "A beautiful, Claude-inspired local AI chat interface powered by Ollama — with streaming responses, multi-model switching, file uploads, and full chat history.",
+  "private": true,
+  "type": "module",
+  "author": {
+    "name": "Cokaine29",
+    "url": "https://github.com/Cokaine29"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Cokaine29/UI_For_Local_LLM.git"
+  },
+  "homepage": "https://github.com/Cokaine29/UI_For_Local_LLM#readme",
+  "bugs": {
+    "url": "https://github.com/Cokaine29/UI_For_Local_LLM/issues"
+  },
+  "keywords": [
+    "ollama",
+    "llama",
+    "local-llm",
+    "ai-chat",
+    "react",
+    "vite",
+    "qwen",
+    "mistral",
+    "chat-ui"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "lucide-react": "^1.21.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-markdown": "^10.1.0",
+    "react-syntax-highlighter": "^16.1.1",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "vite": "^8.0.12"
+  }
+}
