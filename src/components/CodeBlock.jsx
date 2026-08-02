@@ -17,7 +17,14 @@ export default function CodeBlock({ children, className }) {
   return (
     <div className="code-block-wrapper">
       <div className="code-block-header">
-        <span className="code-lang">{language}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '6px', marginRight: '8px' }}>
+            <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#FF5F56' }} />
+            <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#FFBD2E' }} />
+            <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#27C93F' }} />
+          </div>
+          <span className="code-lang">{language}</span>
+        </div>
         <button
           className={`copy-btn ${copied ? 'copied' : ''}`}
           onClick={handleCopy}

@@ -68,7 +68,7 @@ export default function MessageBubble({ message, onDelete, onRegenerate }) {
                 {message.content || ''}
               </ReactMarkdown>
               {isStreaming && (
-                <span style={{ display: 'inline-block', width: 7, height: 15, background: 'linear-gradient(135deg, var(--grad-start), var(--grad-end))', borderRadius: 3, marginLeft: 3, animation: 'pulse-green 0.7s infinite', verticalAlign: 'middle', boxShadow: '0 0 8px rgba(124,58,237,0.6)' }} />
+                <span style={{ display: 'inline-block', width: 8, height: 16, background: 'var(--text-primary)', borderRadius: 2, marginLeft: 4, animation: 'pulse-opacity 1s infinite', verticalAlign: 'middle' }} />
               )}
             </div>
           )}

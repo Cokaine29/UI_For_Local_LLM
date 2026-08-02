@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { Zap } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Zap, ArrowDown } from 'lucide-react';
 import MessageBubble from './MessageBubble';
 import InputBar from './InputBar';
 import ModelSwitcher from './ModelSwitcher';
@@ -25,11 +25,24 @@ export default function ChatWindow({
 }) {
   const bottomRef = useRef(null);
   const containerRef = useRef(null);
+  const [showScroll, setShowScroll] = useState(false);
 
-  // Auto-scroll to bottom on new messages
+  // Auto-scroll to bottom on new messages if we are already at the bottom
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (!showScroll) {
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   }, [chat?.messages]);
+
+  const handleScroll = (e) => {
+    const { scrollTop, scrollHeight, clientHeight } = e.target;
+    // Show button if we are scrolled up more than 100px from the bottom
+    setShowScroll(scrollHeight - scrollTop - clientHeight > 100);
+  };
+
+  const scrollToBottom = () => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const handleSuggestion = (title) => {
     onSend(title, []);
@@ -54,11 +67,13 @@ export default function ChatWindow({
       </div>
 
       {/* ── Messages ── */}
-      <div className="messages-container" ref={containerRef}>
+      <div className="messages-container" ref={containerRef} onScroll={handleScroll}>
         {!hasMessages ? (
           /* Welcome screen */
           <div className="welcome fade-in">
-            <div className="welcome-icon">🦙</div>
+            <div className="welcome-icon">
+              <div style={{ width: 32, height: 32, background: 'linear-gradient(135deg, var(--grad-start), var(--grad-end))', borderRadius: 8 }} />
+            </div>
             <h1>Hey, what's on your mind?</h1>
             <p>
               Your Llama model is loaded and ready. Ask me anything — writing,
@@ -104,6 +119,13 @@ export default function ChatWindow({
           </div>
         )}
       </div>
+
+      {/* ── Scroll to Bottom FAB ── */}
+      {showScroll && hasMessages && (
+        <button className="scroll-to-bottom-btn" onClick={scrollToBottom} title="Scroll to bottom">
+          <ArrowDown size={16} />
+        </button>
+      )}
 
       {/* ── Input ── */}
       <InputBar
